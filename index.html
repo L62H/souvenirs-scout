@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Souvenirs Scout — Notre année d'aventures</title>
+  <meta name="description" content="Le carnet de bord et la galerie photos de notre année scoute : camps, week-ends, veillées et grandes aventures en pleine nature.">
+  <meta name="theme-color" content="#1f3d28">
+
+  <!-- Polices (chargement optimisé, avec repli système si indisponibles) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+
+  <!-- ====================== EN-TÊTE / NAVIGATION ====================== -->
+  <header class="entete">
+    <nav class="conteneur barre-nav" aria-label="Navigation principale">
+      <a class="logo" href="index.html">
+        <!-- Petite fleur de lys scoute en SVG -->
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2c1 2.2 1 4-.0 5.5C12 5 13.6 4 15 4.6c1.7.7 2 3 .6 4.8 1.4-.3 2.6.4 2.8 1.8.2 1.6-1.2 2.9-3.4 3.2.9.8 1 2.1.2 3l-1.2-1c.3-.7 0-1.3-.6-1.5l-.3 5.1h-1.4l-.3-5.1c-.6.2-.9.8-.6 1.5l-1.2 1c-.8-.9-.7-2.2.2-3-2.2-.3-3.6-1.6-3.4-3.2.2-1.4 1.4-2.1 2.8-1.8C7.4 7.6 7.7 5.3 9.4 4.6 10.8 4 12.4 5 12 7.5c-1-1.5-1-3.3 0-5.5Z" fill="#d99a2b"/>
+        </svg>
+        Souvenirs Scout
+      </a>
+
+      <button class="nav-bouton" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>
+        </svg>
+      </button>
+
+      <ul class="nav-liens" id="menu-principal">
+        <li><a href="index.html" aria-current="page">Accueil</a></li>
+        <li><a href="journal.html">Journal de bord</a></li>
+        <li><a href="galerie.html">Galerie photos</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <!-- ====================== HÉROS ====================== -->
+    <section class="heros">
+      <img class="heros__image" src="images/galerie/souvenir-040.jpg"
+           alt="Grand rassemblement en cercle de toute la troupe scoute au crépuscule, dans une clairière du camp."
+           width="2048" height="1152" fetchpriority="high">
+      <div class="heros__contenu">
+        <span class="heros__sur-titre">Bienvenue dans la troupe…</span>
+        <h1>Notre année scoute</h1>
+        <p>Une année d'aventures, d'amitiés et de feux de camp — racontée et partagée, page après page.</p>
+        <div class="heros__actions">
+          <a class="btn btn--principal" href="journal.html">Lire le journal de bord</a>
+          <a class="btn btn--secondaire" href="galerie.html">Voir la galerie</a>
+        </div>
+      </div>
+
+      <div class="heros__defiler" aria-hidden="true">
+        Faites défiler
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 10 12 16 18 10"/>
+        </svg>
+      </div>
+
+      <!-- Bord « papier déchiré » qui fond le héros dans la page -->
+      <svg class="heros__bord" viewBox="0 0 1200 48" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 48 L0 26 C 120 10, 240 38, 360 24 S 600 6, 720 26 S 960 44, 1080 22 L1200 30 L1200 48 Z" fill="#f6efe0"/>
+      </svg>
+    </section>
+
+    <!-- ====================== INTRODUCTION ====================== -->
+    <section class="section">
+      <div class="conteneur" style="max-width:760px; text-align:center;">
+        <h2 class="titre-section">Bienvenue autour du feu&nbsp;!</h2>
+        <p style="font-size:1.15rem; color:var(--texte-doux);">
+          Ce site est notre carnet de souvenirs. On y retrace, tout au long de l'année,
+          la rentrée et ses promesses, la collecte solidaire de la Banque Alimentaire,
+          les week-ends au gîte, la sortie luge dans la neige, les ateliers de
+          débrouillardise et le grand rassemblement d'été. Installe-toi, parcours nos
+          récits et nos photos&nbsp;: bienvenue dans la troupe&nbsp;!
+        </p>
+      </div>
+    </section>
+
+    <!-- ====================== TROIS PORTES D'ENTRÉE ====================== -->
+    <section class="section section--alt">
+      <div class="conteneur">
+        <h2 class="titre-section">Par où commencer&nbsp;?</h2>
+        <p class="sous-titre-section">Trois manières de revivre l'aventure avec nous.</p>
+
+        <div class="grille-cartes">
+          <article class="carte reveler">
+            <div class="carte__media">
+              <span class="carte__num" aria-hidden="true">1</span>
+              <img src="images/galerie/souvenir-020.jpg"
+                   alt="Veillée en plein air : un animateur s'adresse aux scouts assis devant une vieille bâtisse en pierre."
+                   width="720" height="1600" loading="lazy">
+            </div>
+            <div class="carte__corps">
+              <h3>Le journal de bord</h3>
+              <p>Nos aventures racontées dans l'ordre, des premières sorties jusqu'au grand camp d'été.</p>
+              <a class="carte__lien" href="journal.html">Lire les récits →</a>
+            </div>
+          </article>
+
+          <article class="carte reveler">
+            <div class="carte__media">
+              <span class="carte__num" aria-hidden="true">2</span>
+              <img src="images/galerie/souvenir-001.jpg"
+                   alt="Jeunes et chefs en chemise scoute bleue rassemblés autour d'une table couverte de badges, dans une salle du gîte."
+                   width="1600" height="900" loading="lazy">
+            </div>
+            <div class="carte__corps">
+              <h3>La galerie photos</h3>
+              <p>Des dizaines de souvenirs en images, à agrandir d'un simple clic.</p>
+              <a class="carte__lien" href="galerie.html">Ouvrir la galerie →</a>
+            </div>
+          </article>
+
+          <article class="carte reveler">
+            <div class="carte__media">
+              <span class="carte__num" aria-hidden="true">3</span>
+              <img src="images/galerie/souvenir-040.jpg"
+                   alt="La troupe entière rassemblée en cercle dans la clairière au coucher du soleil."
+                   width="2048" height="1152" loading="lazy">
+            </div>
+            <div class="carte__corps">
+              <h3>L'esprit scout</h3>
+              <p>Entraide, débrouillardise et grand air : ce qui nous rassemble toute l'année.</p>
+              <a class="carte__lien" href="journal.html">Découvrir →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================== PIED DE PAGE ====================== -->
+  <footer class="pied">
+    <div class="conteneur">
+      <p class="pied__devise">« Toujours prêts&nbsp;! »</p>
+      <p>Un site souvenir réalisé avec ❤️ par la troupe.</p>
+      <small>© <span id="annee-courante">2026</span> Souvenirs Scout · Site personnel, photos de la troupe.</small>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

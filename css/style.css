@@ -1,0 +1,593 @@
+/* ==========================================================================
+   Souvenirs Scout — Feuille de style « Carnet de souvenirs »
+   Mobile-first · HTML5 / CSS3 · 100 % accessible · sans dépendance
+   Ambiance : papier chaleureux, photos polaroïd, écriture manuscrite.
+   ========================================================================== */
+
+/* --- 1. Variables de thème ------------------------------------------------ */
+:root {
+  /* Verts scouts */
+  --vert-foret:  #2f5d3a;
+  --vert-fonce:  #1b3a26;
+  --vert-clair:  #6b8f5e;
+  /* Accents chaleureux */
+  --or:          #e0a32e;
+  --or-fonce:    #c1841a;
+  --terre:       #b9572e;   /* terracotta, rappel du feu de camp */
+  --terre-clair: #d97a4f;
+  --bleu-ciel:   #5b8fb0;   /* rappel des chemises bleues */
+  /* Papier & encres */
+  --creme:       #f6efe0;   /* fond principal, papier kraft clair */
+  --creme-fonce: #ece0c8;
+  --papier:      #fffdf7;   /* « carte » blanche, polaroïd */
+  --texte:       #2c2823;
+  --texte-doux:  #5d5446;
+
+  --blanc:       #ffffff;
+
+  --ombre:        0 8px 24px rgba(27, 58, 38, 0.12);
+  --ombre-forte:  0 18px 48px rgba(27, 58, 38, 0.30);
+  --ombre-papier: 0 2px 4px rgba(0,0,0,0.06), 0 10px 26px rgba(27, 58, 38, 0.14);
+  --rayon:        16px;
+  --largeur-max:  1140px;
+
+  --police-titre:   "Fraunces", Georgia, "Times New Roman", serif;
+  --police-texte:   "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --police-manuscrite: "Caveat", "Segoe Script", cursive;
+}
+
+/* --- 2. Base & réinitialisation douce -------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--police-texte);
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--texte);
+  background-color: var(--creme);
+  /* Halos organiques + grain de papier subtil */
+  background-image:
+    radial-gradient(circle at 100% 0,   rgba(107, 143, 94, 0.12), transparent 42%),
+    radial-gradient(circle at 0 100%,   rgba(224, 163, 46, 0.10), transparent 40%),
+    radial-gradient(circle at 50% 120%, rgba(185, 87, 46, 0.06), transparent 55%);
+  background-repeat: no-repeat;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--vert-foret); }
+
+h1, h2, h3 {
+  font-family: var(--police-titre);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--vert-fonce);
+  font-optical-sizing: auto;
+}
+
+/* Accès clavier : focus toujours bien visible */
+:focus-visible {
+  outline: 3px solid var(--or);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Lien d'évitement */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--vert-fonce);
+  color: var(--blanc);
+  padding: 0.8rem 1.2rem;
+  z-index: 1000;
+  border-radius: 0 0 var(--rayon) 0;
+  font-weight: 700;
+}
+.skip-link:focus { left: 0; }
+
+.conteneur {
+  width: 100%;
+  max-width: var(--largeur-max);
+  margin-inline: auto;
+  padding-inline: 1.2rem;
+}
+
+.section { padding-block: 3.5rem; position: relative; }
+.section--alt {
+  background: var(--creme-fonce);
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(255,255,255,0.5), transparent 25%);
+}
+
+.titre-section {
+  font-size: clamp(1.8rem, 5.5vw, 2.7rem);
+  margin-top: 0;
+  margin-bottom: 0.4rem;
+  text-align: center;
+}
+.sous-titre-section {
+  text-align: center;
+  color: var(--texte-doux);
+  margin-top: 0;
+  margin-bottom: 2.4rem;
+  font-size: 1.1rem;
+}
+
+/* Petit trait décoratif manuscrit sous les titres de section */
+.titre-section::after {
+  content: "";
+  display: block;
+  width: 92px;
+  height: 10px;
+  margin: 0.7rem auto 0;
+  background: no-repeat center/contain
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='92' height='10' viewBox='0 0 92 10'%3E%3Cpath d='M2 6C16 2 28 2 40 5s30 4 50-1' fill='none' stroke='%23e0a32e' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* --- 3. En-tête & navigation (mobile-first) ------------------------------- */
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--vert-fonce);
+  color: var(--blanc);
+  box-shadow: var(--ombre);
+  border-bottom: 3px solid var(--or);
+}
+.barre-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.7rem;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--police-titre);
+  font-weight: 600;
+  font-size: 1.25rem;
+  color: var(--blanc);
+  text-decoration: none;
+}
+.logo svg { flex: none; transition: transform .4s ease; }
+.logo:hover svg { transform: rotate(-12deg) scale(1.08); }
+
+.nav-bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px; height: 44px;
+  background: transparent;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-radius: 10px;
+  color: var(--blanc);
+  cursor: pointer;
+}
+.nav-bouton svg { pointer-events: none; }
+
+.nav-liens { list-style: none; margin: 0; padding: 0; }
+.nav-liens {
+  display: none;
+  position: absolute;
+  left: 0; right: 0;
+  top: 100%;
+  background: var(--vert-fonce);
+  flex-direction: column;
+  padding: 0.5rem 1.2rem 1.2rem;
+  box-shadow: var(--ombre);
+  border-bottom: 3px solid var(--or);
+}
+.nav-liens.est-ouvert { display: flex; }
+.nav-liens a {
+  display: block;
+  color: var(--blanc);
+  text-decoration: none;
+  padding: 0.7rem 0.4rem;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+  font-weight: 700;
+}
+.nav-liens a[aria-current="page"] { color: var(--or); }
+
+/* --- 4. Boutons ----------------------------------------------------------- */
+.btn {
+  display: inline-block;
+  font-family: var(--police-texte);
+  font-weight: 800;
+  text-decoration: none;
+  padding: 0.85rem 1.7rem;
+  border-radius: 50px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.btn--principal { background: var(--or); color: var(--vert-fonce); box-shadow: var(--ombre); }
+.btn--principal:hover { background: var(--or-fonce); transform: translateY(-2px); box-shadow: var(--ombre-forte); }
+.btn--secondaire { background: transparent; color: var(--blanc); border-color: rgba(255,255,255,0.75); }
+.btn--secondaire:hover { background: rgba(255,255,255,0.14); transform: translateY(-2px); }
+
+/* --- 5. Héros (page d'accueil) -------------------------------------------- */
+.heros {
+  position: relative;
+  min-height: 86vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: var(--blanc);
+  overflow: hidden;
+}
+.heros__image {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  animation: heros-zoom 22s ease-out forwards;
+}
+@keyframes heros-zoom {
+  from { transform: scale(1.12); }
+  to   { transform: scale(1); }
+}
+.heros::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(27,58,38,0.45) 0%, rgba(27,58,38,0.55) 45%, rgba(27,58,38,0.85) 100%);
+  z-index: -1;
+}
+.heros__contenu { padding: 2rem 1.2rem 4rem; max-width: 760px; }
+.heros__sur-titre {
+  font-family: var(--police-manuscrite);
+  font-size: clamp(1.5rem, 5vw, 2.2rem);
+  color: var(--or);
+  display: block;
+  margin-bottom: 0.2rem;
+  transform: rotate(-3deg);
+}
+.heros h1 {
+  color: var(--blanc);
+  font-size: clamp(2.4rem, 9vw, 4.6rem);
+  margin: 0 0 1rem;
+  text-shadow: 0 3px 24px rgba(0,0,0,0.45);
+  letter-spacing: -0.01em;
+}
+.heros p {
+  font-size: clamp(1.05rem, 3.5vw, 1.4rem);
+  margin: 0 auto 2rem;
+  max-width: 40ch;
+  color: #f4eede;
+}
+.heros__actions { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+
+/* Bord « papier déchiré » entre le héros et la suite */
+.heros__bord {
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  width: 100%;
+  height: 48px;
+  display: block;
+  z-index: 0;
+}
+
+/* Indicateur de défilement */
+.heros__defiler {
+  position: absolute;
+  bottom: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255,255,255,0.85);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  animation: flotter 2.2s ease-in-out infinite;
+}
+.heros__defiler svg { margin: 0.2rem auto 0; }
+@keyframes flotter {
+  0%, 100% { transform: translate(-50%, 0); }
+  50%      { transform: translate(-50%, 8px); }
+}
+
+/* --- 6. Cartes (accueil) -------------------------------------------------- */
+.grille-cartes {
+  display: grid;
+  gap: 1.8rem;
+  grid-template-columns: 1fr;
+}
+.carte {
+  background: var(--papier);
+  border-radius: var(--rayon);
+  overflow: hidden;
+  box-shadow: var(--ombre-papier);
+  display: flex;
+  flex-direction: column;
+  transition: transform .22s ease, box-shadow .22s ease;
+  border: 1px solid rgba(27,58,38,0.06);
+}
+.carte:hover { transform: translateY(-6px) rotate(-0.4deg); box-shadow: var(--ombre-forte); }
+.carte__media { position: relative; overflow: hidden; }
+.carte__media img { aspect-ratio: 16 / 10; object-fit: cover; width: 100%; transition: transform .5s ease; }
+.carte:hover .carte__media img { transform: scale(1.06); }
+.carte__corps { padding: 1.3rem 1.4rem 1.6rem; }
+.carte__corps h3 { margin: 0 0 0.5rem; font-size: 1.35rem; }
+.carte__corps p { margin: 0 0 1rem; color: var(--texte-doux); }
+.carte__lien { font-weight: 800; text-decoration: none; color: var(--terre); }
+.carte__lien:hover { text-decoration: underline; }
+
+/* Pastille numérotée « scrapbook » sur les cartes */
+.carte__num {
+  position: absolute;
+  top: 0.8rem; left: 0.8rem;
+  width: 40px; height: 40px;
+  display: grid; place-items: center;
+  background: var(--or);
+  color: var(--vert-fonce);
+  font-family: var(--police-titre);
+  font-weight: 700;
+  border-radius: 50%;
+  box-shadow: var(--ombre);
+  border: 2px solid var(--papier);
+}
+
+/* --- 7. Journal de bord : frise verticale --------------------------------- */
+.timeline {
+  max-width: 760px;
+  margin-inline: auto;
+  position: relative;
+  padding-left: 0;
+}
+/* Ligne verticale (pointillés) */
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 22px;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  background-image: linear-gradient(var(--vert-clair) 60%, transparent 0);
+  background-size: 3px 14px;
+  border-radius: 3px;
+  opacity: 0.7;
+}
+.article {
+  position: relative;
+  background: var(--papier);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre-papier);
+  margin-bottom: 2.4rem;
+  margin-left: 52px;
+  overflow: hidden;
+  border: 1px solid rgba(27,58,38,0.06);
+}
+.article img { display: block; }
+/* Pastille sur la frise */
+.article::before {
+  content: "";
+  position: absolute;
+  left: -42px;
+  top: 26px;
+  width: 18px; height: 18px;
+  background: var(--or);
+  border: 4px solid var(--creme);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--or);
+  z-index: 2;
+}
+.article img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .5s ease; }
+.article__media { overflow: hidden; }
+.article:hover img { transform: scale(1.04); }
+.article__corps { padding: 1.5rem 1.6rem 1.9rem; }
+.article__date {
+  display: inline-block;
+  font-family: var(--police-manuscrite);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--terre);
+  margin-bottom: 0.3rem;
+  transform: rotate(-1.5deg);
+}
+.article__corps h2 { margin: 0 0 0.7rem; font-size: clamp(1.3rem, 4vw, 1.7rem); }
+.article__corps p { margin: 0 0 1rem; }
+.article__corps p:last-child { margin-bottom: 0; }
+
+/* --- 8. Galerie « mur de polaroïds » -------------------------------------- */
+.galerie {
+  columns: 2 160px;
+  column-gap: 16px;
+}
+.galerie__item {
+  margin: 0 0 18px;
+  break-inside: avoid;
+  background: var(--papier);
+  padding: 10px 10px 10px;
+  border-radius: 4px;
+  box-shadow: var(--ombre-papier);
+  transition: transform .25s ease, box-shadow .25s ease;
+  position: relative;
+}
+/* Légères inclinaisons alternées pour l'effet « collé à la main » */
+.galerie__item:nth-child(3n+1) { transform: rotate(-1.6deg); }
+.galerie__item:nth-child(3n+2) { transform: rotate(1.2deg); }
+.galerie__item:nth-child(3n+3) { transform: rotate(-0.6deg); }
+.galerie__item:hover {
+  transform: rotate(0deg) scale(1.03);
+  box-shadow: var(--ombre-forte);
+  z-index: 3;
+}
+/* Bout de « ruban adhésif » en haut de chaque polaroïd */
+.galerie__item::before {
+  content: "";
+  position: absolute;
+  top: -9px; left: 50%;
+  width: 54px; height: 18px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: rgba(224, 163, 46, 0.38);
+  border: 1px solid rgba(224, 163, 46, 0.25);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+}
+.galerie__item button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.galerie__item img {
+  width: 100%;
+  height: auto;
+  transition: filter .35s ease;
+}
+.galerie__item:hover img { filter: brightness(1.05) saturate(1.05); }
+
+/* --- 9. Visionneuse plein écran (lightbox) -------------------------------- */
+.visionneuse {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: none;
+  place-items: center;
+  background: rgba(20, 30, 22, 0.94);
+  backdrop-filter: blur(3px);
+  padding: 1rem;
+}
+.visionneuse[aria-hidden="false"] { display: grid; }
+.visionneuse__image {
+  max-width: 95vw;
+  max-height: 80vh;
+  border-radius: 6px;
+  box-shadow: var(--ombre-forte);
+  background: #000;
+  border: 6px solid var(--papier);
+}
+.visionneuse__legende {
+  color: #f3eee2;
+  text-align: center;
+  margin-top: 1rem;
+  font-size: 1rem;
+  max-width: 60ch;
+  margin-inline: auto;
+}
+.visionneuse__compteur {
+  opacity: 0.7;
+  display: block;
+  font-size: 0.85rem;
+  font-family: var(--police-manuscrite);
+  margin-top: 0.2rem;
+}
+.vis-btn {
+  position: absolute;
+  background: rgba(255,255,255,0.12);
+  border: 2px solid rgba(255,255,255,0.35);
+  color: #fff;
+  width: 54px; height: 54px;
+  border-radius: 50%;
+  font-size: 1.7rem;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background .15s ease, transform .15s ease;
+}
+.vis-btn:hover { background: rgba(255,255,255,0.28); transform: scale(1.08); }
+.vis-btn--fermer { top: 1rem; right: 1rem; }
+.vis-btn--prec  { left: 0.6rem;  top: 50%; transform: translateY(-50%); }
+.vis-btn--suiv  { right: 0.6rem; top: 50%; transform: translateY(-50%); }
+.vis-btn--prec:hover  { transform: translateY(-50%) scale(1.08); }
+.vis-btn--suiv:hover  { transform: translateY(-50%) scale(1.08); }
+
+/* --- 10. Pied de page ----------------------------------------------------- */
+.pied {
+  background: var(--vert-fonce);
+  color: #e9e3d4;
+  text-align: center;
+  padding: 3rem 1.2rem 2.5rem;
+  margin-top: 2rem;
+  border-top: 3px solid var(--or);
+  position: relative;
+}
+.pied a { color: var(--or); }
+.pied__devise {
+  font-family: var(--police-manuscrite);
+  font-size: 2rem;
+  color: var(--or);
+  margin: 0 0 0.6rem;
+  transform: rotate(-2deg);
+}
+.pied small { display: block; margin-top: 1rem; opacity: 0.75; }
+
+/* --- 11. Apparition au défilement -----------------------------------------
+   IMPORTANT : le contenu est VISIBLE par défaut. C'est le JavaScript qui
+   ajoute « .pre-reveal » juste avant de l'animer, puis le retire à l'entrée
+   dans l'écran. Ainsi, sans JS (ou en cas d'erreur), rien n'est jamais caché.
+   -------------------------------------------------------------------------- */
+.reveler {
+  transition: opacity .7s ease, transform .7s ease;
+  will-change: opacity, transform;
+}
+.reveler.pre-reveal {
+  opacity: 0;
+  transform: translateY(26px);
+}
+
+/* --- 12. Accessibilité ---------------------------------------------------- */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap; border: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .reveler { opacity: 1; transform: none; }
+  .galerie__item { transform: none !important; }
+}
+
+/* ==========================================================================
+   13. Points de rupture — l'expérience grandit avec l'écran
+   ========================================================================== */
+@media (min-width: 640px) {
+  .galerie { columns: 3 180px; }
+  .grille-cartes { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 860px) {
+  .nav-bouton { display: none; }
+  .nav-liens {
+    display: flex !important;
+    position: static;
+    flex-direction: row;
+    gap: 0.4rem;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    border: 0;
+  }
+  .nav-liens a {
+    border: 0;
+    padding: 0.5rem 0.9rem;
+    border-radius: 8px;
+    transition: background .15s ease;
+  }
+  .nav-liens a:hover { background: rgba(255,255,255,0.14); }
+  .grille-cartes { grid-template-columns: repeat(3, 1fr); }
+  .galerie { columns: 4 200px; }
+}
+
+@media (min-width: 1100px) {
+  .galerie { columns: 4 220px; }
+}
